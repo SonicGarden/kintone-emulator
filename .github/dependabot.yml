@@ -1,0 +1,36 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    # 公開直後に乗っ取られた版を取り込まないよう、公開から 7 日たった版だけを対象にする。
+    # pnpm-workspace.yaml の minimumReleaseAge と揃えている
+    cooldown:
+      default-days: 7
+    groups:
+      # minor / patch は 1 本の PR にまとめる。major は互換性の確認が要るので個別の PR にする
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "github-actions"
+    # "/" だけだと .github/workflows しか見ないので、composite action も指定する
+    directories:
+      - "/"
+      - "/.github/actions/setup-env"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
