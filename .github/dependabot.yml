@@ -8,7 +8,8 @@ updates:
       time: "09:00"
       timezone: "Asia/Tokyo"
     # 公開直後に乗っ取られた版を取り込まないよう、公開から 7 日たった版だけを対象にする。
-    # pnpm-workspace.yaml の minimumReleaseAge と揃えている
+    # 公式の cooldown 対応表に pnpm の行が無く効く保証が無いため、pnpm-workspace.yaml の
+    # minimumReleaseAge（同じ 7 日）でも止めている
     cooldown:
       default-days: 7
     groups:
