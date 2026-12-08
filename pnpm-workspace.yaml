@@ -5,3 +5,6 @@ allowBuilds:
   better-sqlite3: true
   esbuild: false
   unrs-resolver: false
+
+# 公開直後に乗っ取られたパッケージを取り込まないよう、公開から 7 日（分単位）たった版だけを使う
+minimumReleaseAge: 10080
