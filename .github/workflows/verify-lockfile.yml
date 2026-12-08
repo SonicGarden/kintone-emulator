@@ -1,0 +1,22 @@
+name: Verify actions.lock
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1
+        with:
+          # 動き続ける参照（v4 など）が別コミットに移った ref-moved なども、警告で済ませず失敗にする
+          args: --verify --fail-on-warning
