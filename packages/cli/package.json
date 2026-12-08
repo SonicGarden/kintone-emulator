@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@kintone/rest-api-client": "^6.6.1",
+    "@kintone/rest-api-client": "^7.0.1",
     "commander": "^14.0.3"
   },
   "devDependencies": {
