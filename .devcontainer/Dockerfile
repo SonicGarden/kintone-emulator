@@ -98,7 +98,7 @@ if [ -z "$VSCODE_IPC_HOOK_CLI" ]; then
 fi
 EOF
 
-ARG PNPM_VERSION=10.30.2
+ARG PNPM_VERSION=12.25.1
 
 # Install pnpm and zsh completion
 RUN npm install -g pnpm@${PNPM_VERSION} \

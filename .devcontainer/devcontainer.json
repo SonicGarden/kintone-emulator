@@ -6,7 +6,7 @@
       "TZ": "${localEnv:TZ:Asia/Tokyo}",
       "GIT_DELTA_VERSION": "0.18.2",
       "ZSH_IN_DOCKER_VERSION": "1.2.0",
-      "PNPM_VERSION": "10.30.2",
+      "PNPM_VERSION": "12.25.1",
       "FIREWALL_MODE": "restrict"
     }
   },

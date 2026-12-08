@@ -9,7 +9,7 @@ languages:
   node:
     version: "22"
     package_manager: pnpm
-    pnpm_version: 10.30.2
+    pnpm_version: 12.25.1
 tools:
   git_delta: 0.18.2
   zsh_in_docker: 1.2.0

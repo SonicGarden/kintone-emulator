@@ -2,7 +2,7 @@
   "name": "kintone-emulator",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.30.2",
+  "packageManager": "pnpm@12.25.1",
   "scripts": {
     "build": "pnpm --filter @sonicgarden/kintone-emulator build && pnpm --filter @sonicgarden/kintone-emulator-server build && pnpm --filter @sonicgarden/kintone-emulator-cli build",
     "clean": "pnpm -r clean",
