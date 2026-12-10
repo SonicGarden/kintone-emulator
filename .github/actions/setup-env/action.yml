@@ -1,16 +1,27 @@
 name: Setup Environment
 description: Setup pnpm, Node.js, and install dependencies
 
+inputs:
+  node-version:
+    description: Node.js version to use. Defaults to the version in .node-version.
+    required: false
+    default: ""
+
 runs:
   using: composite
   steps:
     - name: Setup pnpm
       uses: pnpm/action-setup@v6.1.1
 
+    # setup-node は node-version が空なら node-version-file を使う。
+    # check-latest が無いと、"22" のようなメジャー指定ではランナーに入っている
+    # 古いパッチ版がそのまま使われ、脆弱性修正前の Node でテストすることになる。
     - name: Setup Node.js
       uses: actions/setup-node@v7.1.0
       with:
+        node-version: ${{ inputs.node-version }}
         node-version-file: ".node-version"
+        check-latest: true
         cache: "pnpm"
 
     - name: Install dependencies
