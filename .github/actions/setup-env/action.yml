@@ -17,7 +17,7 @@ runs:
     # check-latest が無いと、"22" のようなメジャー指定ではランナーに入っている
     # 古いパッチ版がそのまま使われ、脆弱性修正前の Node でテストすることになる。
     - name: Setup Node.js
-      uses: actions/setup-node@v7.1.0
+      uses: actions/setup-node@v7.2.0
       with:
         node-version: ${{ inputs.node-version }}
         node-version-file: ".node-version"
