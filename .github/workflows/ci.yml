@@ -28,11 +28,19 @@ jobs:
   # lint-and-type-check が完了してから実行。
   # これでビルドが成功し、最新のキャッシュが確定してから、
   # テストを実行できる。
+  #
+  # 開発は .node-version の Node で行うが、利用者のプロジェクトには
+  # Node 22 と 24 の両方があるため、テストは両方のメジャーバージョンで回す。
+  # lint・型チェックは Node のバージョンに左右されないので 1 つで足りる。
   test:
     needs: lint-and-type-check
-    name: Unit Tests
+    name: Unit Tests (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "24"]
 
     steps:
       - name: Checkout code
@@ -40,6 +48,8 @@ jobs:
 
       - name: Setup environment
         uses: $/.github/actions/setup-env
+        with:
+          node-version: ${{ matrix.node }}
 
       - name: Run tests
         run: pnpm test
@@ -48,9 +58,13 @@ jobs:
   # 同じく test と並列呼び出しされ、必要な依存関係がキャッシュされている状態で起動。
   e2e:
     needs: lint-and-type-check
-    name: E2E Tests
+    name: E2E Tests (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "24"]
 
     steps:
       - name: Checkout code
@@ -58,6 +72,8 @@ jobs:
 
       - name: Setup environment
         uses: $/.github/actions/setup-env
+        with:
+          node-version: ${{ matrix.node }}
 
       - name: Build project
         run: pnpm build

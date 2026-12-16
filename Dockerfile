@@ -1,4 +1,4 @@
-FROM node:22-alpine AS base
+FROM node:24-alpine AS base
 
 RUN apk update && \
     apk add --no-cache --repository http://dl-cdn.alpinelinux.org/alpine/v3.18/main make gcc g++ python3~=3.11.12
